@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-first-python-package"
+version = "0.0.1"
+authors = [
+    {name = "Eduardo Palou de Comasema Jaume", email = "fakemail@gmail.com"},
+]
+description = "This package does amazing things."
+readme = {file = "README.md", content-type = "text/markdown"}
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/fake-username/fake-repo-name"
+
+[tool.pytest.ini_options]
+addopts = [ 
+    "-ra"
+]
+testpaths = [ "test" ]
+pythonpath = ["src/my_first_python_package"] 
+
