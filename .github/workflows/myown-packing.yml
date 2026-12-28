@@ -1,0 +1,14 @@
+name: My Own packing
+
+on:
+  - push
+
+jobs:
+  say-hello:
+    name: Say hello
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Say Hello
+        run: echo "Hello"
