@@ -79,3 +79,52 @@ jobs:
 
       - name: Run pytest
         run: tox -e ${{ matrix.python.toxenv }}
+        working-directory: workSpace/code/first-python-package
+
+  build_wheels:
+    name: Build wheels
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ ubuntu-20.04, windows-2019, macOS-10.15]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+
+      - name: Install cibuildwheel
+        run: python -m pip install cibuildwheel==2.3.1
+
+      - name: Run cibuildwheel
+        run: python -m cibuildwheel --output-dir wheels
+        working-directory: workSpace/code/first-python-package
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ./workSpace/code/first-python-package/wheels/*.whl
+
+  build_source_dist:
+    name: Build source distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.10"
+
+      - name: Install build
+        run: python -m pip install build
+
+      - name: Run build
+        run: python -m build --sdist
+        working-directory: workSpace/code/first-python-package
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: workSpace/code/first-python-package/dist/*.tar.gz
+
