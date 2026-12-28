@@ -9,8 +9,6 @@ def test_hello(capsys):
 
 
 def test_hello_cmd():
-    result = run(
-        ["py", "./src/imppkg/hello.py"], capture_output=True, text=True
-    )
+    result = run(["py", "./src/imppkg/hello.py"], capture_output=True, text=True)
     output = result.stdout
     assert output == "Hello World\n"
