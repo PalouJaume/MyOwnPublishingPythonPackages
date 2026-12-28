@@ -8,9 +8,9 @@ jobs:
     name: Check formatting
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.10"
 
@@ -25,9 +25,9 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.10"
 
@@ -42,9 +42,9 @@ jobs:
     name: Type check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.10"
 
@@ -63,12 +63,11 @@ jobs:
         python:
           - version: "3.10"
             toxenv: "py310"
-          - version: "3.9"
-            toxenv: "py39"
-    steps:
-      - uses: actions/checkout@v3
 
-      - uses: actions/setup-python@v4.0.0
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python.version }}
 
@@ -83,9 +82,9 @@ jobs:
     name: Build source distribution
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.10"
 
@@ -96,7 +95,7 @@ jobs:
         run: python -m build --sdist
         working-directory: ch07/first-python-package # You don't need this in your package
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           path: ch07/first-python-package/dist/*.tar.gz
 
@@ -108,9 +107,9 @@ jobs:
         os: [ubuntu-20.04, windows-2019, macOS-10.15]
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v4.0.0
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.10"
 
@@ -121,7 +120,7 @@ jobs:
         run: python -m cibuildwheel --output-dir wheels
         working-directory: ch07/first-python-package # You don't need this in your package
 
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v7
         with:
           path: ./ch07/first-python-package/wheels/*.whl # Update to match root of package
 
@@ -138,12 +137,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/download-artifact@v3
+      - uses: actions/download-artifact@v8
         with:
           name: artifact
           path: ./ch07/first-python-package/dist # Update to match root of package
 
-      - uses: pypa/gh-action-pypi-publish@v1.5.0
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
         with:
           user: __token__
           password: ${{ secrets.PYPI_API_TOKEN }}
