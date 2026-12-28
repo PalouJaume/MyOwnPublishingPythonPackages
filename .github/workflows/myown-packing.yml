@@ -20,3 +20,37 @@ jobs:
       - name: Run black
         run: tox -e format
         working-directory: workSpace/code/first-python-package
+
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+
+      - name: Install tox
+        run: python -m pip install tox
+
+      - name: Run mypy
+        run: tox -e typecheck
+        working-directory: workSpace/code/first-python-package
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.10"
+
+      - name: Install tox
+        run: python -m pip install tox
+
+      - name: Run flake8
+        run: tox -e lint
+        working-directory: workSpace/code/first-python-package
