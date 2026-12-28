@@ -1,7 +1,9 @@
 name: Packaging (chapter 7)
 
 on:
-  - push
+  push:
+    branches:
+      - main
 
 jobs:
   format:
