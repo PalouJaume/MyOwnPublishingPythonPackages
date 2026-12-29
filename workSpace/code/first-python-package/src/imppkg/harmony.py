@@ -1,3 +1,10 @@
+"""
+This module contains the functionality of the harmony cli tool.
+It computes the harmonic mean of a list of measures as follows::
+
+    $> harmony 10.0 2.1 5.0
+"""
+
 import sys
 import termcolor
 

@@ -1,4 +1,5 @@
 def harmonic_mean(m):
+    """https://en.wikipedia.org/wiki/Harmonic_mean"""
     N = len(m)
 
     if N == 0:
