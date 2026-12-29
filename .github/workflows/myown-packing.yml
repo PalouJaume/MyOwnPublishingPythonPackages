@@ -83,6 +83,12 @@ jobs:
 
   build_wheels:
     name: Build wheels
+    if: startsWith(github.event.ref, 'refs/tags/v')
+    needs:
+      - format
+      - lint
+      - typecheck
+      - test
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -109,6 +115,12 @@ jobs:
 
   build_source_dist:
     name: Build source distribution
+    if: startsWith(github.event.ref, 'refs/tags/v')
+    needs:
+      - format
+      - lint
+      - typecheck
+      - test    
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -128,3 +140,26 @@ jobs:
         with:
           path: workSpace/code/first-python-package/dist/*.tar.gz
 
+  publish:
+    name: Publish package
+    if: startsWith(github.event.ref, 'refs/tags/v')
+    needs:
+      - format
+      - lint
+      - typecheck
+      - test
+      - build_source_dist
+      - build_wheels
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: artifact
+          path: workSpace/code/first-python-package/dist/
+
+      - uses: pypa/gh-actions-pypi-publish@v1.14.3
+        with:
+          user: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          packages_dir: workSpace/code/first-python-package/dist/
