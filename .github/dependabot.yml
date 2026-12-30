@@ -9,7 +9,7 @@ updates:
       time: "09:00"
 
   - package-ecosystem: "pip"
-    directory: "/ch09"  # Leave this as "/" in your project
+    directory: "/workSpace/code/first-python-package/"  # Leave this as "/" in your project
     schedule:
       interval: "weekly"
       day: "monday"
