@@ -1,0 +1,6 @@
+_build/
+_static/
+_templates/
+docs/reference/*.rst
+docs/make.bat
+docs/Makefile
